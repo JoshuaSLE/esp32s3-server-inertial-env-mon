@@ -1,0 +1,21 @@
+{
+	"folders": [
+		{
+			"path": "firmware"
+		},
+		{
+			"path": "."
+		}
+	],
+	"extensions": {
+		"recommendations": [
+			"ms-vscode.cpptools",
+			"espressif.esp-idf-extension",
+		],
+		"unwantedRecommendations": [
+			"ms-vscode.cmake-tools",
+			"llvm-vs-code-extensions.vscode-clangd",
+		]
+	}
+}
+
