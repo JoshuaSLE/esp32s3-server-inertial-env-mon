@@ -1,8 +1,28 @@
+#include "i2c_bus.hpp"
+
 #include "esp_log.h"
+#include "freertos/FreeRTOS.h"
 
-static const char *TAG = "app_main";
-
-extern "C" void app_main(void)
+namespace
 {
-    ESP_LOGI(TAG, "Hello world!");
+    constexpr const char *TAG = "app_main";
+} // namespace
+
+/// @brief Application main entry point.
+extern "C" void app_main()
+{
+    app::i2c::MasterBus bus;
+
+    if (const esp_err_t err = bus.init(); err != ESP_OK)
+    {
+        ESP_LOGE(TAG, "Bus init failed: %s", esp_err_to_name(err));
+        return;
+    }
+
+    (void)bus.scan();
+
+    while (true)
+    {
+        vTaskDelay(pdMS_TO_TICKS(1000));
+    }
 }
