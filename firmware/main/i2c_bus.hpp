@@ -13,12 +13,16 @@ namespace app::i2c
     /// @note Must outlive any Device instances attached to this bus.
     class MasterBus
     {
+    private:
+        /// @brief Owned ESP-IDF I2C master bus handle.
+        i2c_master_bus_handle_t handle_ = nullptr;
+
     public:
         /// @brief Constructs an empty bus wrapper with a null handle.
         MasterBus() = default;
 
         /// @brief Destroys the bus wrapper and deinitializes the bus if active.
-        ~MasterBus() { (void)deinit(); }
+        ~MasterBus() { static_cast<void>(deinit()); }
 
         /// @brief Copy constructor is deleted to prevent duplicate handle ownership.
         MasterBus(const MasterBus &) = delete;
@@ -38,7 +42,7 @@ namespace app::i2c
         {
             if (this != &other)
             {
-                (void)deinit();
+                static_cast<void>(deinit());
                 handle_ = std::exchange(other.handle_, nullptr);
             }
             return *this;
@@ -67,22 +71,22 @@ namespace app::i2c
         /// @brief Returns the underlying ESP-IDF bus handle without transferring ownership.
         /// @return Active i2c_master_bus_handle_t or nullptr if uninitialized.
         [[nodiscard]] i2c_master_bus_handle_t get() const noexcept { return handle_; }
-
-    private:
-        /// @brief Owned ESP-IDF I2C master bus handle.
-        i2c_master_bus_handle_t handle_ = nullptr;
     };
 
     /// @brief RAII wrapper owning an ESP-IDF I2C master device handle on a MasterBus.
     /// @note Destroy or remove this device before deinitializing its parent MasterBus.
     class Device
     {
+    private:
+        /// @brief Owned ESP-IDF I2C master device handle.
+        i2c_master_dev_handle_t handle_ = nullptr;
+
     public:
         /// @brief Constructs an empty device wrapper with a null handle.
         Device() = default;
 
         /// @brief Destroys the device wrapper and removes the device from the bus if active.
-        ~Device() { (void)remove(); }
+        ~Device() { static_cast<void>(remove()); }
 
         /// @brief Copy constructor is deleted to prevent duplicate handle ownership.
         Device(const Device &) = delete;
@@ -102,7 +106,7 @@ namespace app::i2c
         {
             if (this != &other)
             {
-                (void)remove();
+                static_cast<void>(remove());
                 handle_ = std::exchange(other.handle_, nullptr);
             }
             return *this;
@@ -130,10 +134,6 @@ namespace app::i2c
         /// @brief Returns the underlying ESP-IDF device handle without transferring ownership.
         /// @return Active i2c_master_dev_handle_t or nullptr if uninitialized.
         [[nodiscard]] i2c_master_dev_handle_t get() const noexcept { return handle_; }
-
-    private:
-        /// @brief Owned ESP-IDF I2C master device handle.
-        i2c_master_dev_handle_t handle_ = nullptr;
     };
 
 } // namespace app::i2c

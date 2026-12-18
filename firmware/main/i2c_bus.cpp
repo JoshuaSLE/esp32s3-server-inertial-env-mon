@@ -19,8 +19,8 @@ namespace app::i2c
 
         const i2c_master_bus_config_t config = {
             .i2c_port = -1,
-            .sda_io_num = (gpio_num_t)CONFIG_APP_I2C_SDA_GPIO,
-            .scl_io_num = (gpio_num_t)CONFIG_APP_I2C_SCL_GPIO,
+            .sda_io_num = static_cast<gpio_num_t>(CONFIG_APP_I2C_SDA_GPIO),
+            .scl_io_num = static_cast<gpio_num_t>(CONFIG_APP_I2C_SCL_GPIO),
             .clk_source = I2C_CLK_SRC_DEFAULT,
             .glitch_ignore_cnt = 7,
             .intr_priority = 0,

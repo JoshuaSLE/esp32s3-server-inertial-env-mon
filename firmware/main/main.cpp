@@ -1,5 +1,4 @@
 #include "i2c_bus.hpp"
-
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 
@@ -19,7 +18,7 @@ extern "C" void app_main()
         return;
     }
 
-    (void)bus.scan();
+    static_cast<void>(bus.scan());
 
     while (true)
     {
